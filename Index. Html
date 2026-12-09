@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meri Pehli Website</title>
+  <style>
+    /* CSS: Page ka design aur layout */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #1e293b;
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #475569;
+      max-width: 550px;
+      margin: 0 auto 24px;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #15803d;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #e2e8f0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>CodeStudio</strong></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Apni Pehli Website Banao</h1>
+      <p>HTML se content likho, CSS se sundar banao, aur JavaScript se button ya form ko active karo.</p>
+      <button id="demoBtn">Click Karo</button>
+      <p id="message"></p>
+    </section>
+
+    <section id="features" class="cards">
+      <div class="card">
+        <h3>HTML</h3>
+        <p>Heading, paragraph, button aur sections ka dhancha taiyar karta hai.</p>
+      </div>
+      <div class="card">
+        <h3>CSS</h3>
+        <p>Colors, spacing, grid layout aur mobile-friendly design deta hai.</p>
+      </div>
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>Click events, text update aur user ke actions ko handle karta hai.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>Banaya gaya HTML, CSS aur JavaScript ke saath</p>
+  </footer>
+
+  <script>
+    // JavaScript: Button click hone par text badalna
+    const btn = document.getElementById("demoBtn");
+    const msg = document.getElementById("message");
+    let count = 0;
+
+    btn.addEventListener("click", () => {
+      count += 1;
+      msg.textContent = `Shabash! Aapne button ${count} baar click kiya.`;
+    });
+  </script>
+</body>
+</html>
