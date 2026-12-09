@@ -3,145 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meri Pehli Website</title>
+  <title>FocusFlow — Study Planner</title>
   <style>
-    /* CSS: Page ka design aur layout */
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: #f4f6f9;
-      color: #222;
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
     header {
-      background-color: #1e293b;
-      color: #fff;
-      padding: 16px 32px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    header a {
-      color: #e2e8f0;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 15px;
+    .brand h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.5px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 80px 20px;
+    .brand span {
+      color: var(--accent);
     }
 
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 12px;
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
     }
 
-    .hero p {
-      color: #475569;
-      max-width: 550px;
-      margin: 0 auto 24px;
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    button {
-      background-color: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 6px;
-      cursor: pointer;
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--text);
     }
 
-    button:hover {
-      background-color: #1d4ed8;
+    .stat-pill strong {
+      color: var(--accent);
     }
 
-    #message {
-      margin-top: 20px;
-      font-weight: bold;
-      color: #15803d;
-    }
-
-    .cards {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
-      max-width: 900px;
-      margin: 0 auto 60px;
-      padding: 0 20px;
     }
 
     .card {
-      background: #fff;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
-    footer {
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .timer-box {
       text-align: center;
-      padding: 20px;
-      background-color: #e2e8f0;
-      font-size: 14px;
+      padding: 12px 0 6px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card-soft);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .time-display {
+      font-size: 3.4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0 18px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .task-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-row input {
+      flex: 2;
+      min-width: 160px;
+    }
+
+    .form-row select {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-soft);
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .task-sub {
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .notes-card {
+      margin-top: 20px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div><strong>CodeStudio</strong></div>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Focus<span>Flow</span></h1>
+        <p>Smart study timer, daily tasks &amp; revision notes</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">Completed: <strong id="completedCount">0</strong></div>
+        <div class="stat-pill">Focus Sessions: <strong id="sessionCount">0</strong></div>
+      </div>
+    </header>
 
-  <main>
-    <section class="hero">
-      <h1>Apni Pehli Website Banao</h1>
-      <p>HTML se content likho, CSS se sundar banao, aur JavaScript se button ya form ko active karo.</p>
-      <button id="demoBtn">Click Karo</button>
-      <p id="message"></p>
+    <div class="grid">
+      <section class="card">
+        <h2>Focus Timer</h2>
+        <div class="timer-box">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-minutes="25" id="focusModeBtn">Focus (25m)</button>
+            <button type="button" class="mode-btn" data-minutes="5" id="breakModeBtn">Break (5m)</button>
+          </div>
+          <div class="time-display" id="timeDisplay">25:00</div>
+          <div class="controls">
+            <button type="button" class="btn-primary" id="startPauseBtn">Start</button>
+            <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Study Tasks</h2>
+        <form class="task-form" id="taskForm">
+          <div class="form-row">
+            <input type="text" id="taskInput" placeholder="Add a topic or assignment..." required />
+            <select id="subjectSelect">
+              <option value="General">General</option>
+              <option value="Physics">Physics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Programming">Programming</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Add Task</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </div>
+
+    <section class="card notes-card">
+      <h2>Quick Revision Notes</h2>
+      <textarea id="notesArea" placeholder="Write key formulas, concepts, or reminders for today..."></textarea>
+      <p class="footer-note">Saved automatically in your browser.</p>
     </section>
-
-    <section id="features" class="cards">
-      <div class="card">
-        <h3>HTML</h3>
-        <p>Heading, paragraph, button aur sections ka dhancha taiyar karta hai.</p>
-      </div>
-      <div class="card">
-        <h3>CSS</h3>
-        <p>Colors, spacing, grid layout aur mobile-friendly design deta hai.</p>
-      </div>
-      <div class="card">
-        <h3>JavaScript</h3>
-        <p>Click events, text update aur user ke actions ko handle karta hai.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <p>Banaya gaya HTML, CSS aur JavaScript ke saath</p>
-  </footer>
+  </div>
 
   <script>
-    // JavaScript: Button click hone par text badalna
-    const btn = document.getElementById("demoBtn");
-    const msg = document.getElementById("message");
-    let count = 0;
+    const STORAGE_KEY = "focusflow_study_data_v1";
 
-    btn.addEventListener("click", () => {
-      count += 1;
-      msg.textContent = `Shabash! Aapne button ${count} baar click kiya.`;
+    let state = {
+      tasks: [],
+      notes: "",
+      sessions: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Timer logic
+    let currentMinutes = 25;
+    let remainingSeconds = currentMinutes * 60;
+    let timerId = null;
+
+    const timeDisplay = document.getElementById("timeDisplay");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const focusModeBtn = document.getElementById("focusModeBtn");
+    const breakModeBtn = document.getElementById("breakModeBtn");
+    const sessionCountEl = document.getElementById("sessionCount");
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timeDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      sessionCountEl.textContent = state.sessions;
+    }
+
+    function setMode(mins, activeBtn) {
+      clearInterval(timerId);
+      timerId = null;
+      startPauseBtn.textContent = "Start";
+      currentMinutes = mins;
+      remainingSeconds = mins * 60;
+      focusModeBtn.classList.toggle("active", activeBtn === focusModeBtn);
+      breakModeBtn.classList.toggle("active", activeBtn === breakModeBtn);
+      updateTimerDisplay();
+    }
+
+    focusModeBtn.addEventListener("click", () => setMode(25, focusModeBtn));
+    breakModeBtn.addEventListener("click", () => setMode(5, breakModeBtn));
+
+    startPauseBtn.addEventListener("click", () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        startPauseBtn.textContent = "Start";
+        return;
+      }
+
+      startPauseBtn.textContent = "Pause";
+      timerId = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          startPauseBtn.textContent = "Start";
+          if (currentMinutes === 25) {
+            state.sessions++;
+            saveState();
+          }
+          remainingSeconds = currentMinutes * 60;
+          updateTimerDisplay();
+          alert("Session complete! Take a short break or pick your next task.");
+        }
+      }, 1000);
     });
+
+    resetBtn.addEventListener("click", () => {
+      clearInterval(timerId);
+      timerId = null;
+      startPauseBtn.textContent = "Start";
+      remainingSeconds = currentMinutes * 60;
+      updateTimerDisplay();
+    });
+
+    // Tasks logic
+    const taskForm = document.getElementById("taskForm");
+    const taskInput = document.getElementById("taskInput");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const taskList = document.getElementById("taskList");
+    const completedCountEl = document.getElementById("completedCount");
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+      let completed = 0;
+
+      state.tasks.forEach((task) => {
+        if (task.done) completed++;
+
+        const li = document.createElement("li");
+        li.className = `task-item ${task.done ? "done" : ""}`;
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.addEventListener("change", () => {
+          task.done = checkbox.checked;
+          saveState();
+          renderTasks();
+        });
+
+        const textWrap = document.createElement("div");
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "task-title";
+        titleSpan.textContent = task.title;
+
+        const subSpan = document.createElement("span");
+        subSpan.className = "task-sub";
+        subSpan.textContent = task.subject;
+
+        textWrap.appendChild(titleSpan);
+        textWrap.appendChild(subSpan);
+
+        left.appendChild(checkbox);
+        left.appendChild(textWrap);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          state.tasks = state.tasks.filter((t) => t.id !== task.id);
+          saveState();
+          renderTasks();
+        });
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+      });
+
+      completedCountEl.textContent = `${completed}/${state.tasks.length}`;
+    }
+
+    taskForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = taskInput.value.trim();
+      if (!title) return;
+
+      state.tasks.unshift({
+        id: Date.now(),
+        title,
+        subject: subjectSelect.value,
+        done: false
+      });
+
+      taskInput.value = "";
+      saveState();
+      renderTasks();
+    });
+
+    // Notes logic
+    const notesArea = document.getElementById("notesArea");
+    notesArea.addEventListener("input", () => {
+      state.notes = notesArea.value;
+      saveState();
+    });
+
+    loadState();
+    notesArea.value = state.notes || "";
+    updateTimerDisplay();
+    renderTasks();
   </script>
 </body>
 </html>
